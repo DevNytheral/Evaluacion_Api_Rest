@@ -1,0 +1,18 @@
+info:
+  name: Eliminar Rol
+  type: http
+  seq: 5
+http:
+  method: DELETE
+  url: '{{baseUrl}}/api/v1/roles/3'
+  auth:
+    type: bearer
+    bearer:
+      token: '{{token}}'
+  body:
+    type: none
+  headers:
+  - name: Accept
+    value: application/json
+    enabled: true
+docs: Elimina de forma lógica (soft delete) un rol por su ID.

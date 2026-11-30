@@ -1,0 +1,33 @@
+info:
+  name: Actualizar Rol
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/api/v1/roles/1"
+  auth:
+    type: bearer
+    bearer:
+      token: "{{token}}"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "Administrador",
+        "description": "Acceso total al sistema y gestión de usuarios"
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: Actualiza la información de un rol existente.
