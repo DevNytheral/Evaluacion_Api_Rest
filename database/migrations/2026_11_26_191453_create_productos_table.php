@@ -12,19 +12,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('productos', function (Blueprint $table) {
-        $table->id();
-        $table->unsignedBigInteger('user_id');
-        $table->string('codigo',50)->unique();
-        $table->string('nombre', 150);
-        $table->text('descripcion')->nullable();
-        $table->decimal('precio', 12,2);
-        $table->integer('stock')->default(0);
-        $table->boolean('estado')->default(true);
-
-        $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
-
-        $table->id();
-        $table->timestamps();
+            $table->id();
+            $table->foreignId('user_id')->nullable()->constrained('usuarios')->nullOnDelete();
+            $table->string('codigo', 50)->unique();
+            $table->string('nombre', 150);
+            $table->text('descripcion')->nullable();
+            $table->decimal('precio', 12, 2);
+            $table->integer('stock')->default(0);
+            $table->boolean('estado')->default(true);
+            $table->timestamps();
+            $table->softDeletes();
         });
     }
 

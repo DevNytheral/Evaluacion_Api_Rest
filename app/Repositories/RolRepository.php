@@ -1,6 +1,8 @@
 <?php
 
 namespace App\Repositories;
+
+use App\Interfaces\RolInterface;
 use App\Models\Rol;
 
 class RolRepository extends BaseRepository implements RolInterface
@@ -9,6 +11,4 @@ class RolRepository extends BaseRepository implements RolInterface
     {
         parent::__construct($rol);
     }
-
 }
-

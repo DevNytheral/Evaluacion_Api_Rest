@@ -2,86 +2,95 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Services\RolServices;
-use App\Http\Requests\RequestRol;
+use App\Http\Concerns\AuthorizesWithPermissions;
+use App\Http\Requests\RolRequest;
+use App\Services\RolService;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Routing\Controllers\HasMiddleware;
 
-class RolController extends Controller
+class RolController extends Controller implements HasMiddleware
 {
+    use AuthorizesWithPermissions;
+
+    public static function permissions(): array
+    {
+        return [
+            'index'   => 'roles.read',
+            'show'    => 'roles.read',
+            'store'   => 'roles.create',
+            'update'  => 'roles.update',
+            'destroy' => 'roles.delete',
+        ];
+    }
+
     public function __construct(private RolService $rolService)
     {
     }
 
-    // api/v1/rol/find post {}
-
-    public function index()
+    public function index(): JsonResponse
     {
         $registros = $this->rolService->getAll();
 
         return response()->json([
-            'message'  => "Se listaron los roles correctamente",
-            'data' => $registros
+            'message' => 'Se listaron los roles correctamente',
+            'data' => $registros,
         ], 200);
     }
 
-    public function store(RequestRol $request)
+    public function store(RolRequest $request): JsonResponse
     {
         $registroRol = $this->rolService->create($request->validated());
 
         return response()->json([
-            'message' => 'El rol se creo correctamente',
-            'datosRegistrados' => $registroRol
+            'message' => 'El rol se creó correctamente',
+            'datosRegistrados' => $registroRol,
         ], 201);
     }
 
-    public function show(string $id)
+    public function show(string $id): JsonResponse
     {
-        $registro = $this->rolService->getById($id);
+        $registro = $this->rolService->getById((int) $id);
 
-        if(!registro)
-        {
+        if (! $registro) {
             return response()->json([
-                'message' => 'No se encontro el registro con ese id'
+                'message' => 'No se encontró el registro con ese id',
             ], 404);
         }
 
         return response()->json([
-            'message' =>'Se listo el registro correctamente',
-            'data'=>$registro
+            'message' => 'Se listó el registro correctamente',
+            'data' => $registro,
         ], 200);
     }
 
-
-    public function update(RequestRol $request, string $id)
+    public function update(RolRequest $request, string $id): JsonResponse
     {
-        $registroActualizado = $this->rolService->update($id, $request->validated());
+        $registroActualizado = $this->rolService->update((int) $id, $request->validated());
 
-              if(!registroActualizado)
-        {
+        if (! $registroActualizado) {
             return response()->json([
-                'message' => 'No se encontró el registro con ese id'
+                'message' => 'No se encontró el registro con ese id',
             ], 404);
         }
 
         return response()->json([
-            'message' =>'Se actualizo el registro correctamente',
-            'data'=>$registroActualizado
+            'message' => 'Se actualizó el registro correctamente',
+            'data' => $registroActualizado,
         ], 200);
     }
 
-    public function destroy(string $id)
+    public function destroy(string $id): JsonResponse
     {
-        $validar = $this->rolService->delete($id);
-                      if(!validar)
-        {
+        $validar = $this->rolService->delete((int) $id);
+
+        if (! $validar) {
             return response()->json([
-                'message' => 'No se encontro el registro con ese id'
+                'message' => 'No se encontró el registro con ese id',
             ], 404);
         }
 
         return response()->json([
-            'message' =>'El rol se elimino correctamente',
+            'message' => 'El rol se eliminó correctamente',
         ], 200);
     }
 }
-

@@ -1,21 +1,26 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\User;
+use App\Http\Requests\LoginRequest;
+use App\Http\Requests\RegisterRequest;
+use App\Models\Usuario;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
-    public function login(Request $request): JsonResponse
+    public function register(RegisterRequest $request): JsonResponse
     {
-        $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required', 'string'],
-        ]);
+        $usuario = Usuario::create($request->validated());
+        $token = auth('api')->login($usuario);
+
+        return $this->respondWithToken($token);
+    }
+
+    public function login(LoginRequest $request): JsonResponse
+    {
+        $credentials = $request->validated();
 
         if (! $token = auth('api')->attempt($credentials)) {
             throw ValidationException::withMessages([
@@ -28,11 +33,17 @@ class AuthController extends Controller
 
     public function me(): JsonResponse
     {
-        $user = auth('api')->user()->load('role');
+        $user = auth('api')->user();
+
+        if (! $user) {
+            return response()->json(['message' => 'No autenticado.'], 401);
+        }
+
+        $user->load('rol');
 
         return response()->json([
             'user' => $user,
-            'role' => $user->getRoleName(),
+            'rol' => $user->getRolName(),
             'permissions' => $user->getPermissions(),
         ]);
     }
@@ -53,19 +64,22 @@ class AuthController extends Controller
 
     protected function respondWithToken(string $token): JsonResponse
     {
-        $user = auth('api')->user()->load('role');
+        $user = auth('api')->user();
+        if ($user) {
+            $user->load('rol');
+        }
 
         return response()->json([
             'access_token' => $token,
             'token_type' => 'bearer',
             'expires_in' => auth('api')->factory()->getTTL() * 60,
-            'user' => [
+            'user' => $user ? [
                 'id' => $user->id,
                 'name' => $user->name,
                 'email' => $user->email,
-                'role' => $user->getRoleName(),
+                'rol' => $user->getRolName(),
                 'permissions' => $user->getPermissions(),
-            ],
+            ] : null,
         ]);
     }
 }

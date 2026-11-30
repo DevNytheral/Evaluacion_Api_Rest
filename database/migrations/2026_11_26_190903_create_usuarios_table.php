@@ -13,19 +13,14 @@ return new class extends Migration
     {
         Schema::create('usuarios', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger("rol_id");
-            $table->string("name",225);
-            $table->string("email",225)->unique();
-            $table->string("email_verified_at",225);
-            $table->string("password",225);
-            $table->string("remember_token",225);
-            $table->timestamp("created_at");
-            $table->timestamp("updated_at");
-
-            $table->timestamp();
+            $table->foreignId('rol_id')->constrained('roles')->onDelete('cascade');
+            $table->string('name', 225);
+            $table->string('email', 225)->unique();
+            $table->timestamp('email_verified_at')->nullable();
+            $table->string('password', 225);
+            $table->rememberToken();
+            $table->timestamps();
             $table->softDeletes();
-
-            $table->foreign("rol_id")->references("id")->on("roles")->onDelete("cascade");
         });
     }
 
@@ -34,7 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists("usuarios");
-}
-
+        Schema::dropIfExists('usuarios');
+    }
 };

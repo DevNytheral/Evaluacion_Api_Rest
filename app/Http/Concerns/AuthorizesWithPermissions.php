@@ -1,12 +1,11 @@
 <?php
 
-namespace App\Http\Controllers\Concerns;
+namespace App\Http\Concerns;
 
 use Illuminate\Routing\Controllers\Middleware;
 
 trait AuthorizesWithPermissions
 {
-
     abstract public static function permissions(): array;
 
     public static function middleware(): array
@@ -17,12 +16,14 @@ trait AuthorizesWithPermissions
             $grouped[$permission][] = $method;
         }
 
-        return collect($grouped)
-            ->map(fn (array $methods, string $permission) => new Middleware(
-                "permission:{$permission}",
-                only: $methods,
-            ))
-            ->values()
-            ->all();
+        $middlewares = [
+            new Middleware('auth:api'),
+        ];
+
+        foreach ($grouped as $permission => $methods) {
+            $middlewares[] = new Middleware("permission:{$permission}", only: $methods);
+        }
+
+        return $middlewares;
     }
 }
