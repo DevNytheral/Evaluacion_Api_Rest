@@ -1,0 +1,18 @@
+info:
+  name: Eliminar Usuario
+  type: http
+  seq: 5
+http:
+  method: DELETE
+  url: '{{baseUrl}}/api/v1/usuarios/2'
+  auth:
+    type: bearer
+    bearer:
+      token: '{{token}}'
+  body:
+    type: none
+  headers:
+  - name: Accept
+    value: application/json
+    enabled: true
+docs: Elimina un usuario por su ID (soft delete).

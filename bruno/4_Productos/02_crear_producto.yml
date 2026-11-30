@@ -1,0 +1,24 @@
+info:
+  name: Crear Producto
+  type: http
+  seq: 2
+http:
+  method: POST
+  url: '{{baseUrl}}/api/v1/productos'
+  auth:
+    type: bearer
+    bearer:
+      token: '{{token}}'
+  body:
+    type: json
+    data: "{\n  \"user_id\": 1,\n  \"codigo\": \"PROD-001\",\n  \"nombre\": \"Café\
+      \ Especial\",\n  \"descripcion\": \"Café de origen colombiano, tostado medio\"\
+      ,\n  \"precio\": 25000,\n  \"stock\": 100,\n  \"estado\": \"activo\"\n}"
+  headers:
+  - name: Accept
+    value: application/json
+    enabled: true
+  - name: Content-Type
+    value: application/json
+    enabled: true
+docs: Registra un nuevo producto en el catálogo asignado a un usuario.
