@@ -1,0 +1,18 @@
+info:
+  name: Listar Usuarios
+  type: http
+  seq: 1
+http:
+  method: GET
+  url: '{{baseUrl}}/api/v1/usuarios'
+  auth:
+    type: bearer
+    bearer:
+      token: '{{token}}'
+  body:
+    type: none
+  headers:
+  - name: Accept
+    value: application/json
+    enabled: true
+docs: Obtiene la lista de usuarios registrados en el sistema.

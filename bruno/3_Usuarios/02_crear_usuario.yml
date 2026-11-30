@@ -1,0 +1,35 @@
+info:
+  name: Crear Usuario
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/usuarios"
+  auth:
+    type: bearer
+    bearer:
+      token: "{{token}}"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "rol_id": 1,
+        "name": "Juan Perez",
+        "email": "juan@example.com",
+        "password": "password123"
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: Crea un nuevo usuario directamente desde el módulo de usuarios.

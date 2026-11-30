@@ -1,0 +1,33 @@
+info:
+  name: Actualizar Usuario
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/api/v1/usuarios/1"
+  auth:
+    type: bearer
+    bearer:
+      token: "{{token}}"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Admin Actualizado",
+        "email": "admin_nuevo@example.com"
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: Actualiza los datos de un usuario existente.

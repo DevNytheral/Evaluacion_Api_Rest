@@ -1,0 +1,23 @@
+info:
+  name: Listar Roles
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/roles"
+  headers:
+    - name: Accept
+      value: application/json
+  auth:
+    type: bearer
+    token: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgwMDAvYXBpL3YxL2F1dGgvbG9naW4iLCJpYXQiOjE3OTYwNzQ5OTksImV4cCI6MTc5NjA3ODU5OSwibmJmIjoxNzk2MDc0OTk5LCJqdGkiOiJJNFU4cWlaWXNKVGdrTUFSIiwic3ViIjoiMSIsInBydiI6IjU4NzA4NjNkNGE2MmQ3OTE0NDNmYWY5MzZmYzM2ODAzMWQxMTBjNGYiLCJyb2wiOiJBZG1pbmlzdHJhZG9yIiwidXN1YXJpbyI6IkFkbWluIFVzZXIiLCJjb3JyZW8iOiJhZG1pbkBleGFtcGxlLmNvbSJ9.MrkE340wS25HKJjTGwQrh1zJVR69BrrRp-fbt0k5-rE
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: Obtiene el listado completo de todos los roles registrados en el sistema.
