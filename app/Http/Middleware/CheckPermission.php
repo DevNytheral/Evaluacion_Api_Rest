@@ -10,9 +10,15 @@ class CheckPermission
 {
     public function handle(Request $request, Closure $next, string $permission): Response
     {
-        $user = $request->user();
+        $user = auth('api')->user() ?? $request->user();
 
-        if (! $user || ! $user->hasPermission($permission)) {
+        if (! $user) {
+            return response()->json([
+                'message' => 'No autenticado.',
+            ], 401);
+        }
+
+        if (! method_exists($user, 'hasPermission') || ! $user->hasPermission($permission)) {
             return response()->json([
                 'message' => 'No tienes permiso para esta acción.',
             ], 403);

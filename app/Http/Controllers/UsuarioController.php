@@ -1,90 +1,103 @@
 <?php
- 
+
 namespace App\Http\Controllers;
- 
+
+use App\Http\Concerns\AuthorizesWithPermissions;
+use App\Http\Requests\UsuarioRequest;
 use App\Services\UsuarioService;
-use App\Http\Requests\RequestUsuario;
- 
-class UsuarioController extends Controller
+use Illuminate\Http\JsonResponse;
+use Illuminate\Routing\Controllers\HasMiddleware;
+
+class UsuarioController extends Controller implements HasMiddleware
 {
+    use AuthorizesWithPermissions;
+
+    public static function permissions(): array
+    {
+        return [
+            'index'   => 'usuarios.read',
+            'show'    => 'usuarios.read',
+            'store'   => 'usuarios.create',
+            'update'  => 'usuarios.update',
+            'destroy' => 'usuarios.delete',
+        ];
+    }
+
     public function __construct(private UsuarioService $usuarioService)
     {
     }
- 
-    // api/v1/rol/find post {}
- 
+
     // Traer todos los registros
-    public function index()
+    public function index(): JsonResponse
     {
         $registros = $this->usuarioService->getAll();
- 
+
         return response()->json([
-            'message'  => "Se listaron los usuarios correctamente",
-            'data' => $registros
+            'message' => 'Se listaron los usuarios correctamente',
+            'data' => $registros,
         ], 200);
     }
- 
+
     // Crear un registro
-    public function store(RequestUsuario $request)
+    public function store(UsuarioRequest $request): JsonResponse
     {
-        $registroUsuario = $this->usuarioService->create($request->validated());
-               
+        $data = $request->validated();
+        $registroUsuario = $this->usuarioService->create($data);
+
         return response()->json([
-            'message' => 'El rol se creó correctamente',
-            'datosRegistrados' => $registroUsuario
+            'message' => 'El usuario se creó correctamente',
+            'datosRegistrados' => $registroUsuario,
         ], 201);
     }
- 
-   //Traer un registro por id
-    public function show(string $id)
+
+    // Traer un registro por id
+    public function show(string $id): JsonResponse
     {
-        $registro = $this->usuarioService->getById($id);
- 
-        if(!registro)
-        {
+        $registro = $this->usuarioService->getById((int) $id);
+
+        if (! $registro) {
             return response()->json([
-                'message' => 'No se encontró el registro con ese id'
+                'message' => 'No se encontró el registro con ese id',
             ], 404);
         }
- 
+
         return response()->json([
-            'message' =>'se listó el registro correctamente',
-            'data'=>$registro
+            'message' => 'Se listó el registro correctamente',
+            'data' => $registro,
         ], 200);
     }
- 
- 
-    //Actualizar un registro
-    public function update(RequestUsuario $request, string $id)
+
+    // Actualizar un registro
+    public function update(UsuarioRequest $request, string $id): JsonResponse
     {
-        $registroActualizado = $this->usuarioService->update($id, $request->validated());
- 
-              if(!registroActualizado)
-        {
+        $data = array_filter($request->validated(), fn ($val) => ! is_null($val));
+        $registroActualizado = $this->usuarioService->update((int) $id, $data);
+
+        if (! $registroActualizado) {
             return response()->json([
-                'message' => 'No se encontró el registro con ese id'
+                'message' => 'No se encontró el registro con ese id',
             ], 404);
         }
- 
+
         return response()->json([
-            'message' =>'se actualizó el registro correctamente',
-            'data'=>$registroActualizado
+            'message' => 'Se actualizó el registro correctamente',
+            'data' => $registroActualizado,
         ], 200);
     }
- 
-    //Eliminar un registro
-    public function destroy(string $id)
+
+    // Eliminar un registro
+    public function destroy(string $id): JsonResponse
     {
-        $validar = $this->usuarioService->delete($id);
-               if(!validar)
-        {
+        $validar = $this->usuarioService->delete((int) $id);
+
+        if (! $validar) {
             return response()->json([
-                'message' => 'No se encontró el registro con ese id'
+                'message' => 'No se encontró el registro con ese id',
             ], 404);
         }
- 
+
         return response()->json([
-            'message' =>'El rol se eliminó correctamente',
+            'message' => 'El usuario se eliminó correctamente',
         ], 200);
     }
 }

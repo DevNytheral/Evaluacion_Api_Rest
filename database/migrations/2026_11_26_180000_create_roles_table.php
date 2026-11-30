@@ -11,13 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('Rol', function (Blueprint $table) {
-        $table->id();
-        $table->string("nombre", 100)->unique();
-        $table->string("description")->nullable();
-        $table->timestamps("created_at")->nullable();
-        $table->softDeletes("updated_at")->nullable();
-
+        Schema::create('roles', function (Blueprint $table) {
+            $table->id();
+            $table->string('nombre', 100)->unique();
+            $table->string('description', 255)->nullable();
+            $table->timestamps();
+            $table->softDeletes();
         });
     }
 
@@ -26,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists("Rol");
+        Schema::dropIfExists('roles');
     }
 };
